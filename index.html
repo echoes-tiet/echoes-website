@@ -450,6 +450,93 @@ showPopup();
 
   </script>
 
+<!-- Edition 9 (Celeste) popup -->
+<aside id="celeste-popup" aria-label="New magazine release: Celeste" data-state="sealed">
+  <button type="button" class="cp-close" aria-label="Close popup">&times;</button>
+  <p class="cp-news"><small>New magazine release</small>Celeste, Edition 9, is out</p>
+  <div class="cp-envelope">
+    <span class="cp-back"></span>
+    <span class="cp-insert"><img src="edition9.jpg" alt=""><b>Celeste</b><small>Edition 9</small></span>
+    <span class="cp-pocket"></span>
+    <span class="cp-flap"></span>
+    <button type="button" class="cp-seal" aria-label="Break the seal to open the Celeste letter"><img class="cp-light" src="assets/img/echoes-icon.png" alt=""><img class="cp-dark" src="assets/img/echoes-icon.png" alt=""></button>
+    <span class="cp-hint">Press the seal to open</span>
+  </div>
+  <div class="cp-letter">
+    <img src="edition9.jpg" alt="Celeste, Edition 9 cover">
+    <small>New release &middot; Edition 9</small>
+    <strong>Celeste</strong>
+    <em>the architect of quintessence</em>
+    <a href="edition9.html">Read the magazine</a>
+  </div>
+</aside>
+<style>
+  #celeste-popup { position: fixed; left: 20px; bottom: 20px; z-index: 1100; width: 280px; font-family: ui-sans-serif, system-ui, sans-serif; line-height: 1.2; animation: cp-arrive .8s cubic-bezier(.2,.8,.2,1) 1s both; }
+  #celeste-popup[hidden] { display: none; }
+  #celeste-popup * { box-sizing: border-box; }
+  #celeste-popup .cp-close { position: absolute; top: -12px; right: -12px; z-index: 10; width: 28px; height: 28px; padding: 0; border: 1px solid rgba(43,36,31,.3); border-radius: 50%; background: #efe7d8; color: #2b241f; font-size: 19px; line-height: 1; cursor: pointer; }
+  #celeste-popup .cp-news { margin: 0 0 10px; padding: 10px 14px; background: #efe7d8; color: #2b241f; border-radius: 4px; box-shadow: 0 8px 18px rgba(24,16,12,.4); text-align: center; font: 500 17px/1.25 'Iowan Old Style', Palatino, Georgia, serif; }
+  #celeste-popup small { display: block; font: 700 9px/1.6 ui-monospace, Menlo, monospace; letter-spacing: .24em; text-transform: uppercase; color: #8a6527; }
+  #celeste-popup .cp-envelope { position: relative; width: 280px; height: 184px; perspective: 900px; filter: drop-shadow(0 14px 18px rgba(24,16,12,.5)); }
+  #celeste-popup .cp-back, #celeste-popup .cp-pocket, #celeste-popup .cp-flap { position: absolute; left: 0; top: 0; width: 100%; }
+  #celeste-popup .cp-back { height: 100%; background: #6f5136; border-radius: 4px; z-index: 1; }
+  #celeste-popup .cp-insert { position: absolute; left: 14px; right: 14px; top: 12px; height: 160px; z-index: 2; padding-top: 22px; background: #efe7d8; color: #8a6527; text-align: center; font: italic 28px 'Iowan Old Style', Palatino, Georgia, serif; transition: transform .7s ease .55s; }
+  #celeste-popup .cp-pocket { height: 100%; z-index: 3; border-radius: 4px; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(160deg, #cfab7e, #b58c60); }
+  #celeste-popup .cp-flap { height: 62%; z-index: 4; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #d8b78b, #b99064); transform-origin: top; transition: transform .6s ease .15s, z-index 0s linear .45s; }
+  #celeste-popup .cp-seal { position: absolute; left: 50%; top: 62%; z-index: 5; width: 58px; height: 58px; margin: -33px 0 0 -29px; padding: 0; border: 0; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 36% 32%, #c2503c, #8c2b1d 55%, #5e170f); box-shadow: 0 3px 6px rgba(40,10,6,.5), inset 0 0 0 6px rgba(94,23,15,.55); color: #e9b9a6; font: italic 600 24px 'Iowan Old Style', Palatino, Georgia, serif; cursor: pointer; transition: transform .35s ease, opacity .35s ease; }
+  #celeste-popup .cp-seal::after { content: ''; position: absolute; inset: -7px; border: 1px solid #efe7d8; border-radius: 50%; animation: cp-ping 2.4s ease-out infinite; }
+  #celeste-popup .cp-hint { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 5; text-align: center; font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: #3a281b; }
+  #celeste-popup .cp-letter { display: none; max-height: calc(100vh - 60px); overflow-y: auto; flex-direction: column; align-items: center; gap: 6px; padding: 22px; background: radial-gradient(90% 60% at 40% 20%, #f8f2e6, #efe7d8 60%, #e4d9c5); border-radius: 4px; box-shadow: 0 18px 40px rgba(24,16,12,.5); text-align: center; color: #2b241f; }
+  #celeste-popup .cp-letter img { width: 132px; height: auto; flex: none; border: 5px solid #fffdf8; box-shadow: 0 6px 14px rgba(43,36,31,.3); transform: rotate(-2deg); margin-bottom: 8px; }
+  #celeste-popup .cp-letter strong { font: 500 30px/1 'Iowan Old Style', Palatino, Georgia, serif; }
+  #celeste-popup .cp-letter em { font-size: 12px; color: #76675b; }
+  #celeste-popup .cp-letter a { margin-top: 8px; padding: 11px 20px; background: #23394a; color: #efe7d8; font-size: 12px; font-weight: 600; text-decoration: none; }
+  #celeste-popup button:focus-visible, #celeste-popup a:focus-visible { outline: 2px solid #b98c3f; outline-offset: 3px; }
+  #celeste-popup[data-state="opening"] .cp-flap { transform: rotateX(178deg); z-index: 1; }
+  #celeste-popup[data-state="opening"] .cp-seal { opacity: 0; transform: translateY(14px) rotate(18deg); }
+  #celeste-popup[data-state="opening"] .cp-hint { opacity: 0; }
+  #celeste-popup[data-state="opening"] .cp-insert { transform: translateY(-70px); }
+  #celeste-popup[data-state="open"] .cp-news, #celeste-popup[data-state="open"] .cp-envelope { display: none; }
+  #celeste-popup[data-state="open"] .cp-letter { display: flex; animation: cp-arrive .6s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes cp-arrive { from { opacity: 0; transform: translateY(50px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes cp-ping { from { opacity: .9; transform: scale(.85); } 70%, to { opacity: 0; transform: scale(1.3); } }
+  @media (prefers-reduced-motion: reduce) { #celeste-popup, #celeste-popup * { animation: none !important; transition: none !important; } #celeste-popup .cp-seal::after { display: none; } }
+
+  /* Paper texture: lit grain plus faint fibres, multiplied over each paper colour. */
+  #celeste-popup {
+    --cp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='.5' diffuseConstant='1.15' lighting-color='white'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+    --cp-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .13 0.7 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+  #celeste-popup .cp-news, #celeste-popup .cp-insert, #celeste-popup .cp-letter, #celeste-popup .cp-close { background: var(--cp-fibre), var(--cp-grain), linear-gradient(165deg, #fefbf5, #f6efe2); background-blend-mode: multiply, multiply, normal; }
+  #celeste-popup .cp-back { background: var(--cp-fibre), var(--cp-grain), linear-gradient(180deg, #c4aa8b, #b09474); background-blend-mode: multiply, multiply, normal; }
+  #celeste-popup .cp-flap { background: var(--cp-fibre), var(--cp-grain), linear-gradient(180deg, #ead9c0, #dcc4a3); background-blend-mode: multiply, multiply, normal; }
+  #celeste-popup .cp-pocket { background: var(--cp-fibre), var(--cp-grain), linear-gradient(32deg, transparent 49%, rgba(110,82,54,.16) 50%, rgba(255,244,224,.35) 50.8%, transparent 53%), linear-gradient(-32deg, transparent 49%, rgba(110,82,54,.16) 50%, rgba(255,244,224,.35) 50.8%, transparent 53%), radial-gradient(90% 70% at 30% 20%, #e8d5ba, #d5bc9a); background-blend-mode: multiply, multiply, normal, normal, normal; }
+  #celeste-popup .cp-news, #celeste-popup .cp-letter { box-shadow: 0 1px 2px rgba(40,26,16,.35), 0 10px 22px rgba(24,16,12,.35), inset 0 0 28px rgba(150,120,82,.1); }
+  #celeste-popup .cp-seal { background: var(--cp-grain), radial-gradient(circle at 36% 32%, #9a4a3f, #7c2f26 55%, #5c1f19); background-blend-mode: soft-light, normal; }
+  #celeste-popup .cp-insert { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 9px; font-style: normal; box-shadow: 0 -2px 10px rgba(90,66,42,.18); }
+  #celeste-popup .cp-insert img { width: 66px; height: 87px; object-fit: cover; border: 3px solid #fffdf8; box-shadow: 0 2px 6px rgba(90,66,42,.25); }
+  #celeste-popup .cp-insert b { font: italic 500 22px/1.1 'Iowan Old Style', Palatino, Georgia, serif; color: #6f5636; }
+  #celeste-popup .cp-insert small { color: #96794e; }
+  #celeste-popup .cp-envelope { filter: drop-shadow(0 10px 16px rgba(60,42,26,.28)); }
+  #celeste-popup .cp-hint { color: #6e5642; }
+  #celeste-popup .cp-news { transition: opacity .3s ease; }
+  #celeste-popup[data-state="opening"] .cp-news { opacity: 0; }
+  #celeste-popup[data-state="opening"] .cp-insert { transform: translateY(-95px); }
+  /* Embossed logo: a lit edge up-left and a shaded edge down-right, in the wax colour. */
+  #celeste-popup .cp-seal img { position: absolute; left: 11px; top: 11px; width: 36px; height: 36px; max-width: none; }
+  #celeste-popup .cp-seal .cp-light { mix-blend-mode: screen; opacity: .34; transform: translate(-.7px, -.7px); }
+  #celeste-popup .cp-seal .cp-dark { filter: invert(1); mix-blend-mode: multiply; opacity: .5; transform: translate(.7px, .7px); }
+</style>
+<script>
+  (function () {
+    var popup = document.getElementById('celeste-popup');
+    popup.querySelector('.cp-seal').addEventListener('click', function () {
+      popup.dataset.state = 'opening';
+      setTimeout(function () { popup.dataset.state = 'open'; }, 2200);
+    });
+    popup.querySelector('.cp-close').addEventListener('click', function () { popup.hidden = true; });
+  })();
+</script>
 </body>
 
 </html>
